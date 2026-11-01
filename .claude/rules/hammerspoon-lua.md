@@ -70,7 +70,29 @@ Comments earn their keep by explaining tradeoffs, non-obvious side effects, or w
 
 `mac/main.lua` registers two reload triggers:
 
-1. `hs.caffeinate.watcher` — reloads on `systemDidWake` and `screensDidUnlock` because eventtaps die after sleep.
-2. `hs.pathwatcher` on `/Users/jonathanchamberlin/repos/macros/mac/` — reloads on any `.lua` save.
+1. `hs.caffeinate.watcher` reloads on `systemDidWake` and `screensDidUnlock` because eventtaps die after sleep.
+2. `hs.pathwatcher` on `/Users/jonathanchamberlin/repos/macros/mac/` reloads on any `.lua` save.
 
 When you edit a script you should not need to manually reload. If a change isn't taking effect, check the Hammerspoon console for a load error from `pcall(require, name)`.
+
+## Controlling Hammerspoon from the shell
+
+The pathwatcher above auto-reloads on any `mac/*.lua` save. When you need to drive Hammerspoon yourself (force a reload after re-injecting a Karabiner template, inspect live state, recover from a stuck eventtap), go through `osascript`:
+
+```bash
+# Force reload
+osascript -e 'tell application "Hammerspoon" to execute lua code "hs.reload()"'
+
+# List currently registered hotkeys (chord display strings like ⌃⌥S)
+osascript -e 'tell application "Hammerspoon" to execute lua code "local out = {}; for _, h in ipairs(hs.hotkey.getHotkeys()) do table.insert(out, h.idx) end; return table.concat(out, \"\\n\")"'
+
+# Tail the Hammerspoon console
+osascript -e 'tell application "Hammerspoon" to execute lua code "return hs.console.getConsole()"'
+```
+
+The AppleScript verb is `execute lua code`. Three lowercase words with spaces between, not `executeLuaCode`. AppleScript's natural-language form, taken from Hammerspoon's `.sdef`. Common wrong guesses that will silently fail with `syntax error`:
+
+- `reload config`. Hammerspoon does not expose a top-level `reload` AppleScript verb. Go through `execute lua code "hs.reload()"`.
+- `executeLuaCode "..."` (camelCase). The dictionary uses spaced-lowercase, not the camelCase identifier you'd use in JS or Swift.
+
+`hs.hotkey.getHotkeys()` returns hotkey objects with a `.idx` field (the chord display string) but **no `:fire()` method**. Don't try to invoke a binding programmatically as a debug step. If you need to confirm a binding's effect, run the side-effect directly (e.g. the same AppleScript the binding's callback would have run) and compare against pressing the chord by hand.

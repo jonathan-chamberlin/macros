@@ -20,9 +20,30 @@ Hammerspoon macros for macOS productivity. All scripts are launched via `mac/mai
 | `jc` + space/enter | Jonathan Chamberlin |
 | `eee` | jcham17x@gmail.com |
 | `;;date` | Today's date (MM/dd/yy) |
+| `hpa` / `HPA` | **hook point DM** — global message sequence; pauses for the person's name |
 | `Cmd+C` (no selection) | Copies entire current line |
 
 ## Setup
+
+### hook point DM
+
+Click wherever you want to type and enter `hpa` (case insensitive).
+The macro catches the final letter before macOS Text Replacement receives it,
+removes the preceding `hp`, and pastes/sends the link message and
+the process message. It then pastes `Actually {name}...` and waits. Replace
+`{name}` with the person's name and press Enter to send it; the two final
+questions are pasted and Enter is pressed automatically. Keep the text box focused until
+the sequence finishes. Shift+Enter adds a newline without resuming.
+
+Press Escape to cancel. Changing the window or app also cancels. The trigger
+works globally, with no Instagram URL or accessibility text-field requirements.
+Edit `{name}` before pressing Enter to resume. It runs in Hammerspoon alongside the existing
+text expansions. Edit the message copy in [mac/hook-point-dm.lua](mac/hook-point-dm.lua).
+
+Run the isolated sequence tests (no real messages are sent):
+`hs -c 'dofile("/Users/jonathanchamberlin/repos/macros/tests/hook-point-dm-test.lua")'`.
+
+### Install
 
 1. Install [Hammerspoon](https://www.hammerspoon.org/)
 2. Symlink: `ln -s /path/to/macros/mac/main.lua ~/.hammerspoon/init.lua`

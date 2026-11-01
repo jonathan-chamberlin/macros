@@ -1,5 +1,9 @@
 hs.allowAppleScript(true)
 
+-- Enable the `hs` command-line IPC port so external tools (e.g. the reel opener)
+-- can query Mission Control spaces / window placement via `hs -c`.
+require("hs.ipc")
+
 -- Absolute path to the mac scripts directory; Hammerspoon's cwd is not reliable
 -- so we anchor to the known repo location rather than using a relative path.
 local SCRIPT_DIR = "/Users/jonathanchamberlin/repos/macros/mac/"
@@ -12,6 +16,7 @@ local scripts = {
     "commit-push-macro",
     "explorer-hotkey",
     "git-pull-macro",
+    "hook-point-dm",
     "meet-record",
     "move-browser-tab",
     "new-terminal",
