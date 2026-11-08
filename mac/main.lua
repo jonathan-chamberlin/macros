@@ -52,6 +52,7 @@ local caffeinateWatcher = hs.caffeinate.watcher.new(function(event)
     end
 end)
 caffeinateWatcher:start()
+_G._macros.caffeinateWatcher = caffeinateWatcher
 
 -- Auto-reload config when any .lua file in the mac folder changes.
 -- The `files` arg lists changed paths but we always do a full reload, so it is ignored.
@@ -59,5 +60,7 @@ local fileWatcher = hs.pathwatcher.new(SCRIPT_DIR, function(_files)
     hs.reload()
 end)
 fileWatcher:start()
+-- Keep lifecycle watchers alive after this entry point returns.
+_G._macros.fileWatcher = fileWatcher
 
 print("=== Hammerspoon config loaded ===")

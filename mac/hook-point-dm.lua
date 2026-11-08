@@ -10,10 +10,10 @@ local TYPES = hs.eventtap.event.types
 local KEYS = hs.keycodes.map
 local messages = {
     "Sweet, here it is https://lnk.opnin.app/3b509",
-    "In there I go through the process I engineered that build me an abundant dating life, and if you can copy that and integrate it, honestly it can change your entire life...I went from getting nowhere spending hours daily spam approaching chicks to now having an 'inbound attraction system' that pulls me in high intent leads basically lol. im actually helping guys install this currently... if you've any questions on it, hit me up, Im here to help",
-    "Actually {name}, while im here... When it comes to dating specifically whats been your main issue",
-    "like texting and getting women to meetup?",
-    "or is it more getting enough matches with the types of women you actually want",
+    "In there i go through 'inbound attraction'\nI install this for clients to get them a dating life with beautiful women...\nIt turns your profile into a chick magnet that pulls in high intent leads",
+    "Actually {name}, while im here...\nWhen it comes to dating whats been your main issue",
+    "texting and getting women to meetup?",
+    "or is it getting enough matches with the women you want",
 }
 local buffer = ""
 local session = nil

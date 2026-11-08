@@ -30,7 +30,7 @@ Hammerspoon macros for macOS productivity. All scripts are launched via `mac/mai
 Click wherever you want to type and enter `hpa` (case insensitive).
 The macro catches the final letter before macOS Text Replacement receives it,
 removes the preceding `hp`, and pastes/sends the link message and
-the process message. It then pastes `Actually {name}...` and waits. Replace
+the inbound attraction message, preserving its line breaks. It then pastes `Actually {name}...` and waits. Replace
 `{name}` with the person's name and press Enter to send it; the two final
 questions are pasted and Enter is pressed automatically. Keep the text box focused until
 the sequence finishes. Shift+Enter adds a newline without resuming.
