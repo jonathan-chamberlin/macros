@@ -4,12 +4,12 @@ AutoHotkey macros for Windows productivity. All scripts are launched via `main.a
 
 | Trigger | Action |
 |---------|--------|
-| `Win+1` | Open Next Actions in Comet |
-| `Win+2` | Open Calendar in Comet |
-| `Win+3` | Open In Tray in Comet |
-| `Win+4` | Open Second Brain in Comet |
+| `Win+1` | Open Next Actions in Chrome |
+| `Win+2` | Open Calendar in Chrome |
+| `Win+3` | Open In Tray in Chrome |
+| `Win+4` | Open Second Brain in Chrome |
 | `Win+5` | Explorer: .claude + Downloads + Repos for Git |
-| `Win+6` | Open GitHub Repositories in Comet |
+| `Win+6` | Open GitHub Repositories in Chrome |
 | `p` x3 (within 1s) | Types `commit and push` + Ctrl+Enter |
 | `l` x4 (within 1s) | Types `git pull origin main` + Enter |
 | `Shift+Left` | Previous tab (Comet only) |

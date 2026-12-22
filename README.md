@@ -4,12 +4,12 @@ Hammerspoon macros for macOS productivity. All scripts are launched via `mac/mai
 
 | Trigger | Action |
 |---------|--------|
-| `Option+1` | Open Next Actions in Comet |
-| `Option+2` | Open Calendar in Comet |
-| `Option+3` | Open In Tray in Comet |
-| `Option+4` | Open Second Brain in Comet |
+| ``Option+` `` | Open Next Actions in Chrome |
+| `Option+2` | Open Calendar in Chrome |
+| `Option+3` | Open In Tray in Chrome |
+| `Option+4` | Open Second Brain in Chrome |
 | `Option+5` | Finder: .claude + Downloads + Repos |
-| `Option+6` | Open GitHub Repositories in Comet |
+| `Option+6` | Open GitHub Repositories in Chrome |
 | `p` x4 (within 1s) | Types `commit and push` + Ctrl+Enter |
 | `l` x4 (within 1s) | Types `git pull origin main` + Enter |
 | `Right Option+[` | Previous tab |

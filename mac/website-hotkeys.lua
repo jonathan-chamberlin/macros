@@ -1,13 +1,13 @@
--- Option+`/2/3/4/6 → open URLs in Comet browser
+-- Option+`/2/3/4/6 → open URLs in Chrome browser
 
-local function openInComet(url)
-    local appRunning = hs.application.find("Comet")
+local function openInChrome(url)
+    local appRunning = hs.application.find("Google Chrome")
     if appRunning then
-        hs.execute('open -a "Comet" "' .. url .. '"')
+        hs.execute('open -a "Google Chrome" "' .. url .. '"')
     else
-        hs.application.open("Comet")
+        hs.application.open("Google Chrome")
         hs.timer.doAfter(3, function()
-            hs.execute('open -a "Comet" "' .. url .. '"')
+            hs.execute('open -a "Google Chrome" "' .. url .. '"')
         end)
     end
 end
@@ -22,6 +22,6 @@ local hotkeys = {
 
 for _, hk in ipairs(hotkeys) do
     hs.hotkey.bind({"alt"}, hk.key, function()
-        openInComet(hk.url)
+        openInChrome(hk.url)
     end)
 end
