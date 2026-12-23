@@ -1,6 +1,6 @@
 # Macros
 
-Hammerspoon macros for macOS productivity. All scripts are launched via `mac/main.lua`.
+macOS shortcuts use Hammerspoon (`mac/main.lua`) and Karabiner-Elements (`mac/karabiner-*.json`).
 
 | Trigger | Action |
 |---------|--------|
@@ -14,6 +14,7 @@ Hammerspoon macros for macOS productivity. All scripts are launched via `mac/mai
 | `l` x4 (within 1s) | Types `git pull origin main` + Enter |
 | `Right Option+[` | Previous tab |
 | `Right Option+]` | Next tab |
+| `Cmd+Space` | Close the active tab in Chrome, Comet or Safari (`Cmd+W`, once per press). Spotlight stays available elsewhere. |
 | `Right Cmd+[` | Move tab left |
 | `Right Cmd+]` | Move tab right |
 | `Cmd+Option+R` | Toggle Meet recording (screen + mic + system audio) — see [mac/MEET-RECORDING-SETUP.md](mac/MEET-RECORDING-SETUP.md) for one-time audio setup |
@@ -47,5 +48,6 @@ Run the isolated sequence tests (no real messages are sent):
 
 1. Install [Hammerspoon](https://www.hammerspoon.org/)
 2. Symlink: `ln -s /path/to/macros/mac/main.lua ~/.hammerspoon/init.lua`
+3. For the close-tab shortcut, copy `mac/karabiner-close-tab.json` into `~/.config/karabiner/assets/complex_modifications/` and enable the rule in Karabiner-Elements → Complex Modifications → Add predefined rule.
 
 Windows macros (AutoHotkey v2) are available in the `windows/` folder.

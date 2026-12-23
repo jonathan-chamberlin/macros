@@ -1,0 +1,37 @@
+{
+    "title": "Close browser tab",
+    "rules": [
+        {
+            "description": "Command + Space → Command + W in Chrome, Comet and Safari",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "spacebar",
+                        "modifiers": {
+                            "mandatory": ["command"],
+                            "optional": ["caps_lock"]
+                        }
+                    },
+                    "to": [
+                        {
+                            "key_code": "w",
+                            "modifiers": ["left_command"],
+                            "repeat": false
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "type": "frontmost_application_if",
+                            "bundle_identifiers": [
+                                "^com\\.google\\.Chrome$",
+                                "^ai\\.perplexity\\.comet$",
+                                "^com\\.apple\\.Safari$"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
